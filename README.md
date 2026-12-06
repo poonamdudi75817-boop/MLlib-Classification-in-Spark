@@ -160,4 +160,3 @@ observe the effect of caching on repeated data operations.
     Repository](https://archive.ics.uci.edu/dataset/2/adult)
 -   Framework: [Apache Spark](https://spark.apache.org/)
 
-# MLlib-Classification-in-Spark
