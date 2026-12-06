@@ -1,0 +1,147 @@
+MLlib CLASSIFICATION EXPERIMENTATION - EXECUTION LOG
+====================================================
+
+Source: Uploaded Google Colab notebook (Untitled0.ipynb)
+Dataset: UCI Adult Income Dataset
+Framework: Apache Spark / PySpark
+Task: Predict whether income is above $50K
+
+NOTE:
+This file is a readable experiment log compiled from the executed cell outputs
+saved in the uploaded notebook. It is NOT the raw internal Spark driver/executor
+log. The notebook did not contain exported Spark event logs or driver log files.
+
+1. SPARK ENVIRONMENT
+--------------------
+PySpark: 4.0.5
+Spark application name: MLlib Classification Experiment
+Spark application ID (reported later): local-1796497642366
+Spark UI address reported by Spark: http://5ce7bc80888c:4040
+Spark UI HTTP response checked separately: 200
+Driver memory configuration: 2g
+Default parallelism / reported CPU cores: 2
+
+The Spark UI page could not be opened successfully in the Colab browser.
+The internal Spark UI server responded with HTTP 200 when checked from the
+notebook environment.
+
+2. DATASET LOADING AND CLEANING
+-------------------------------
+Original dataset rows: 32,561
+Original dataset columns: 15
+
+Missing-value markers ("?") found:
+- workclass: 1,836
+- occupation: 1,843
+- native_country: 583
+- Other displayed columns: 0
+
+Cleaning operations:
+- Removed extra spaces from string columns.
+- Replaced "?" markers with NULL.
+- Removed rows with missing workclass, occupation, or native_country.
+- Removed duplicate records.
+
+Rows after removing missing categorical values: 30,162
+Rows after removing duplicates: 30,139
+Duplicate records removed: 23
+
+Final cleaned dataset:
+- Rows: 30,139
+- Columns: 16 (includes the new label column)
+
+Label definition:
+- 0.0 = income of $50K or below
+- 1.0 = income above $50K
+
+3. TRAINING AND TEST DATA
+-------------------------
+Training rows: 24,239
+Testing rows: 5,900
+Split used: 80% training / 20% testing (randomSplit seed=42)
+
+4. MODEL BUILDING
+-----------------
+Algorithm: Logistic Regression
+Maximum iterations: 50
+Pipeline stages included:
+- Imputer
+- StringIndexer
+- OneHotEncoder
+- VectorAssembler
+- StandardScaler
+- Logistic Regression
+
+Model training completed successfully.
+Training time: 25.29 seconds
+
+5. ORIGINAL MODEL EVALUATION
+----------------------------
+Original model AUC: 0.9023
+
+6. HYPERPARAMETER TUNING
+------------------------
+Method: Cross Validation
+Regularization values (regParam): 0.01, 0.1, 0.5
+Elastic Net values (elasticNetParam): 0.0, 0.5, 1.0
+Parameter combinations: 9
+Number of folds: 3
+Cross-validation parallelism: 2
+Total model fits implied by grid and folds: 27
+
+Hyperparameter tuning completed.
+Tuning time: 1987.83 seconds
+
+7. TUNED MODEL EVALUATION
+-------------------------
+Tuned model AUC: 0.9015
+F1 Score: 0.8406
+Accuracy: 0.8468
+
+Model comparison:
+- Original AUC: 0.9023
+- Tuned AUC: 0.9015
+- Result printed by notebook: Original model performed better.
+
+8. CACHING AND PERFORMANCE TEST
+-------------------------------
+Training data was cached before repeated count operations.
+
+First count run after caching: 3.5603 seconds
+Second count run: 0.6155 seconds
+
+Three additional repeated count runs:
+- Run 1: 0.5726 seconds
+- Run 2: 0.6482 seconds
+- Run 3: 0.7532 seconds
+
+Cached training data was later released using unpersist().
+Notebook output: "Cached data removed successfully"
+
+9. FINAL SPARK / DATASET INFORMATION
+------------------------------------
+Spark version: 4.0.5
+Default parallelism: 2
+Dataset partitions reported separately: 2
+Final cleaned dataset rows: 30,139
+Final cleaned dataset columns: 16
+
+10. FILE EXPORT
+---------------
+Cleaned dataset was saved to:
+  /content/cleaned_adult_income
+
+Classification results table was saved to:
+  /content/classification_results.csv
+
+11. SPARK UI ACCESS NOTE
+------------------------
+Spark UI URL reported:
+  http://5ce7bc80888c:4040
+
+The UI server returned HTTP Status 200 and page content from within the
+notebook environment. However, the internal hostname and Colab proxy URL
+did not open successfully in the user's browser. Therefore, no actual Spark
+UI page screenshot is included in this log.
+
+END OF NOTEBOOK EXECUTION LOG
